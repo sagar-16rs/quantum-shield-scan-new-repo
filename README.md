@@ -4,7 +4,7 @@ A full-stack cybersecurity scanning application with local database logging and 
 
 ## GitHub Repository
 
-https://github.com/sagar-16rs/quantum-shield-scan
+https://github.com/sagar-16rs/quantum-shield-scan-new-repo
 
 ## Project Overview
 
@@ -29,8 +29,8 @@ This repository contains a React + Vite frontend and a Node.js backend API for p
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/sagar-16rs/quantum-shield-scan.git
-cd quantum-shield-scan
+git clone https://github.com/sagar-16rs/quantum-shield-scan-new-repo.git
+cd quantum-shield-scan-new-repo
 ```
 
 2. Install dependencies:
@@ -73,6 +73,8 @@ Open your browser at `http://127.0.0.1:8080` after the server starts.
 
 - SQLite database: `scan_logs/scans.db`
 - Generated PDFs: `scan_logs/reports/`
+
+These generated files are stored locally on the machine that runs the app. They are not included in the repository by default unless manually committed.
 
 Example PDF file path:
 
