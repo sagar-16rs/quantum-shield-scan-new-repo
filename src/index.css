@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 96%;
+
+    --card: 217 33% 14%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 217 33% 14%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 20%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 142 71% 45%;
+
+    --radius: 0.5rem;
+
+    /* Custom cyber tokens */
+    --cyber-elite: 142 71% 45%;
+    --cyber-strong: 217 91% 60%;
+    --cyber-standard: 38 92% 50%;
+    --cyber-critical: 0 84% 60%;
+    --cyber-legacy: 0 62% 45%;
+
+    --cyber-bg-deep: 222 47% 6%;
+    --cyber-bg-panel: 217 33% 12%;
+    --cyber-glow-green: 0 0% 0% / 0;
+    --cyber-border-glow: 142 71% 45%;
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 142 71% 45%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 16%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 217 33% 18%;
+    --sidebar-ring: 142 71% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .cyber-glow {
+    box-shadow: 0 0 15px -3px hsl(var(--cyber-elite) / 0.3),
+                0 0 6px -4px hsl(var(--cyber-elite) / 0.2);
+  }
+
+  .cyber-glow-amber {
+    box-shadow: 0 0 15px -3px hsl(var(--cyber-standard) / 0.3);
+  }
+
+  .cyber-glow-red {
+    box-shadow: 0 0 15px -3px hsl(var(--cyber-critical) / 0.3);
+  }
+
+  .cyber-panel {
+    @apply bg-card border border-border rounded-lg;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--card)) 0%,
+      hsl(var(--cyber-bg-deep)) 100%
+    );
+  }
+
+  .cyber-grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .tier-elite {
+    @apply bg-primary/15 text-primary border border-primary/30;
+  }
+  .tier-strong {
+    @apply border;
+    background: hsl(var(--cyber-strong) / 0.15);
+    color: hsl(var(--cyber-strong));
+    border-color: hsl(var(--cyber-strong) / 0.3);
+  }
+  .tier-standard {
+    @apply bg-accent/15 text-accent border border-accent/30;
+  }
+  .tier-critical {
+    @apply bg-destructive/15 text-destructive border border-destructive/30;
+  }
+
+  .scan-line {
+    animation: scanline 3s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px hsl(var(--cyber-elite) / 0.3); }
+    50% { box-shadow: 0 0 20px hsl(var(--cyber-elite) / 0.6); }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
